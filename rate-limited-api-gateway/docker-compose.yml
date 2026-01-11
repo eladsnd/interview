@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: study-redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+  gateway-app:
+    build: .
+    container_name: study-gateway
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - PORT=3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - redis
+    restart: always
